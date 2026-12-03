@@ -1,0 +1,78 @@
+## Task 2 – Safe Reproduction and Testing
+This was done by using the BlueMoon research repository from the assignment. Testing was carried out on my personal Windows computer using Python and VS code.
+
+### 2.1 Running Existing Tests
+
+I ran the existing Python unit tests available in the repository using:
+
+`python -m unittest discover -s tests -v`
+
+The repository run 14 tests, and all of them passed.
+
+Result: 14 tests passed, with no failures.
+
+PS C:\BlueMoon-Reference> python -m unittest discover -s tests -v
+test_benign_process_does_not_alert (test_hunt_chain.ChainHuntTests.test_benign_process_does_not_alert) ... ok
+test_jsonl_and_array_loaders (test_hunt_chain.ChainHuntTests.test_jsonl_and_array_loaders) ... ok
+test_malformed_input (test_hunt_chain.ChainHuntTests.test_malformed_input) ... ok
+test_network_operation_in_command_line (test_hunt_chain.ChainHuntTests.test_network_operation_in_command_line) ... ok
+test_no_false_guid_join (test_hunt_chain.ChainHuntTests.test_no_false_guid_join) ... ok
+test_outside_window_not_joined (test_hunt_chain.ChainHuntTests.test_outside_window_not_joined) ... ok
+test_process_guid_correlation (test_hunt_chain.ChainHuntTests.test_process_guid_correlation) ... ok
+test_simple_browser_child (test_hunt_chain.ChainHuntTests.test_simple_browser_child) ... ok
+test_size_limit (test_hunt_chain.ChainHuntTests.test_size_limit) ... ok
+test_time_must_move_forward (test_hunt_chain.ChainHuntTests.test_time_must_move_forward) ... ok
+test_actual_patch_files_present (test_v8_patch.V8PatchTests.test_actual_patch_files_present) ... ok
+test_missing_regression_file_fails_provenance (test_v8_patch.V8PatchTests.test_missing_regression_file_fails_provenance) ... ok
+test_wrong_directory (test_v8_patch.V8PatchTests.test_wrong_directory) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.139s
+
+OK
+
+### 2.2 Sample Event Analysis
+
+I also analysed the sample process events provided in the repository using:
+
+`python -m tools.hunt_chain fixtures/example-events.ndjson`
+
+The detection tool analyzed two actions and created an alert for one action. Suspicious behavior included launching CMD by the Chrome process.
+
+The alert was categorized as heuristic_requires_review, which means additional analysis was needed.
+
+Also, the tool output confirmed that the exploitation of CVE was not confirmed.
+
+PS C:\BlueMoon-Reference> python -m tools.hunt_chain fixtures/example-events.ndjson
+{
+  "schema": "bluemoon-research-hunt-v1",
+  "events_analyzed": 2,
+  "alerts": [
+    {
+      "rule": "BLUEMOON-LIKE-BROWSER-EXECUTION",
+      "classification": "heuristic_requires_review",
+      "cve_exploitation_proven": false,
+      "timestamp_utc": "2026-09-01T12:00:00Z",
+      "parent_image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "image": "C:\\Windows\\System32\\cmd.exe",
+      "command_line": "cmd.exe /c echo benign-test",
+      "reasons": [
+        "Browser image is the parent of a command or download utility"
+      ],
+      "evidence_ids": [
+        "{11111111-1111-1111-1111-111111111111}"
+      ]
+    }
+  ],
+  "interpretation": "Heuristic process correlation, not proof of CVE exploitation"
+}
+
+### 2.3 Limitations
+
+Testing was conducted using artificial event data. No exploitation was done, and no attempt was made to exploit the Chrome sandbox or escalate privileges on Windows.
+
+All the tests were done on the basis of the data sample that is available in the repository. No real exploit took place.
+
+These results demonstrate that all the tests have been successfully completed and the tool can recognize specific suspicious relations between processes.
+
+But it doesn’t mean that the BlueMoon vulnerabilities have been reproduced.

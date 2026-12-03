@@ -1,0 +1,49 @@
+Task 3 – Exploit-Chain and Security-Boundary Analysis
+
+3.1 Exploit chain
+
+Proofpoint states that BlueMoon attack consists of three vulnerabilities being used in concert:
+
+Victim loads a malicious website in Chrome browser.
+
+CVE-2026-85046 is leveraged for exploiting V8 JavaScript Engine.
+
+CVE-2026-87491 is leveraged for escaping V8 sandbox.
+
+CVE-2026-85880 is leveraged for gaining Windows ALPC privilege escalation.
+
+Further actions are performed by the attacker against the parent Chrome browser process.
+
+Each phase is dependent upon the success of the previous phase. The privilege-escalation phase on Windows is also dependent on the vulnerable Windows version being used.
+
+3.2 Security Boundaries
+
+Chrome and Windows have different types of security features that protect the system.
+
+Renderer: Takes care of website content and executes with limited privileges.
+
+V8 Sandbox: Keeps JavaScript engine safe from any memory access attacks.
+
+Browser Process: Controls Chrome and executes operations required by renderer processes.
+
+Windows Kernel: Controls system memory, processes and their privileges.
+
+Site Isolation: Ensures that different websites run in different processes.
+
+However, such security features minimize the impact of attacks, but do not substitute for regular security updates.
+
+3.3 Detection Opportunities
+
+Some activities that could be detected by security professionals include:
+
+Unexpected command line processes launched by Chrome.
+
+Suspicious executable download activity.
+
+Uncommon files created in temporary folders.
+
+Unexpected network connections.
+
+Sysmon can detect such activities, especially process creation (Event ID 1) and file creation (Event ID 11).
+
+Such activities require additional investigation as they do not indicate a BlueMoon attack automatically.
