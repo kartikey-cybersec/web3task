@@ -58,5 +58,7 @@ Generated 1 alert on suspicious activity.
 
 References
 https://www.proofpoint.com/us/blog/threat-insight/once-bluemoon-multiple-state-aligned-threat-actors-rapidly-adopt-novel-exploit
+
 https://github.com/piyush399/bluemoon-chrome-windows-research
+
 https://www.bleepingcomputer.com/news/security/new-bluemoon-kit-exploited-windows-and-chrome-zero-day-flaws/
